@@ -1,15 +1,46 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151b"><title>Watch GPT Lab V0.2</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151b"><title>Watch GPT Lab V0.3</title><style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#10151b;color:#f5f7fa;font:14px system-ui,sans-serif;text-align:center}main{max-width:400px;margin:auto;padding:10px 18px 36px}h1{font-size:12px;color:#a6b6c6;margin:0 0 5px}button,select,input,textarea,a.action{display:block;width:100%;font:inherit;color:inherit;background:#273541;border:1px solid #536470;border-radius:14px;padding:10px;margin:6px 0;min-height:40px}button:disabled{opacity:.45}#rooms{width:82%;margin:4px auto;padding:5px}#record{display:block;width:min(48vw,170px);height:min(48vw,170px);min-width:84px;min-height:84px;border-radius:50%;background:#12664f;border:2px solid #74e4bf;font-weight:800;font-size:clamp(15px,5vw,23px);margin:5px auto;line-height:1.2}#record.live{background:#8d2638;border-color:#ff9cab}#clock{font-size:23px;font-weight:bold;font-variant-numeric:tabular-nums}#status,#wake{font-size:12px;overflow-wrap:anywhere;margin:3px}section,details{border:1px solid #38434d;border-radius:14px;padding:10px;margin:12px 0}summary{padding:6px;cursor:pointer}p,small,label{font-size:12px;line-height:1.5}label{display:block;text-align:left}pre{font-size:11px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}audio{width:100%}a.action{text-decoration:none}[hidden]{display:none!important}
-</style></head><body><main>
-<h1>WATCH GPT LAB · V0.2</h1><select id="rooms" aria-label="채팅방 선택"></select><div id="clock">00:00</div>
-<button id="record">●<br>녹음 시작</button><div id="status" role="status">녹음 대기</div><div id="wake">화면 유지: 대기</div>
+
+/* Round watch simulator: the same controls and scrolling as on a real watch. */
+body{background:#0b0d11;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;--dial:min(92vw,380px)}
+.preview-label{font-size:12px;letter-spacing:1.4px;color:#96a2af;margin:0 0 24px}
+.watch-shell{position:relative;width:var(--dial);height:var(--dial);border-radius:50%;background:#20262c;box-shadow:0 0 0 5px #424951,0 0 0 9px #23282d,0 18px 50px #0008}
+.watch-shell:after{content:'';position:absolute;right:-16px;top:46%;width:8px;height:12%;background:#c87631;border-radius:3px;pointer-events:none}
+.watch-screen{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#10151b;position:relative}
+main{width:100%;max-width:none;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 0 48px;scroll-padding:28px 0}
+main::-webkit-scrollbar{display:none}
+.hero{min-height:var(--dial);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px 15% 19px}
+h1{font-size:clamp(9px,3.1vw,12px);margin:0;letter-spacing:.7px;white-space:nowrap}
+#rooms{width:100%;max-width:210px;min-height:30px;font-size:12px;margin:0;padding:4px 8px;text-align:center}
+#clock{font-size:clamp(20px,7vw,27px);line-height:1.2}
+#record{width:calc(var(--dial) * .39);height:calc(var(--dial) * .39);min-width:76px;min-height:76px;max-width:160px;max-height:160px;margin:2px auto;font-size:clamp(15px,5vw,21px);flex-shrink:0}
+#status,#wake{margin:0;max-width:100%;font-size:11px;line-height:1.3}
+.scroll-hint{color:#a6b6c6;font-size:10px;line-height:1.2;margin:2px 0 0}
+.panel-area{padding:0 14% 30px}
+.panel-area section,.panel-area details{margin:9px 0;padding:8px}
+.panel-area button,.panel-area input,.panel-area a.action{min-height:42px}
+.panel-area p,.panel-area small{overflow-wrap:anywhere}
+.preview-note{max-width:350px;text-align:center;color:#96a2af;font-size:12px;margin:26px 20px 0}
+@media (max-width:500px) and (max-height:500px), (max-width:260px){
+body{display:block;padding:0;background:#10151b;--dial:min(100vw,100vh);--dial:min(100vw,100dvh)}
+.preview-label,.preview-note{display:none}
+.watch-shell{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+.watch-shell:after{display:none}
+.watch-screen{border-radius:0}
+.hero{min-height:var(--dial);padding:16px 15% 13px;gap:3px}
+#record{width:calc(var(--dial) * .38);height:calc(var(--dial) * .38)}
+.panel-area{padding:0 13% 36px}
+}
+</style></head><body><div class="preview-label">WATCH GPT · 원형 화면 시험</div><div class="watch-shell"><div class="watch-screen"><main><div class="hero">
+<h1>WATCH GPT LAB · V0.3</h1><select id="rooms" aria-label="채팅방 선택"></select><div id="clock">00:00</div>
+<button id="record">●<br>녹음 시작</button><div id="status" role="status">녹음 대기</div><div id="wake">화면 유지: 대기</div><p class="scroll-hint">⌄ 아래로 스크롤 · 결과 및 설정</p></div><div class="panel-area">
 <section id="result" hidden><b>녹음 결과</b><p id="info"></p><audio id="audio" controls></audio><button id="saveLocal">앱 안에 저장</button><p id="saveNote" role="status">아직 앱 안에 저장하지 않았습니다.</p><button id="prepareWav">WAV 변환</button><a class="action" id="wavDownload" download hidden>WAV 파일 다운로드 시험</a><a class="action" id="download" download>원본 다운로드 시험</a><button id="clear">녹음 삭제</button><small>앱 안에 저장하면 최근 녹음 1개를 이 브라우저에 보관합니다. 다운로드는 워치 브라우저 지원 여부에 따라 실패할 수 있습니다. ChatGPT로 자동 전송되지 않습니다.</small></section>
 <button id="open">ChatGPT 열기</button>
 <details><summary>채팅방 등록 / 변경</summary><label for="name">이름</label><input id="name" maxlength="40" placeholder="일기방 5"><label for="url">개인 채팅방 주소</label><input id="url" type="url" placeholder="https://chatgpt.com/c/…"><button id="add">등록 / 선택 방 변경</button><button id="remove">선택 방 삭제</button><p id="roomNote">주소는 이 기기의 브라우저에만 저장합니다.</p></details>
 <details><summary>한국어 음성 인식 시험</summary><p id="speechNote"></p><button id="speechStart">기기 내 인식 시작</button><button id="speechStop" disabled>인식 종료</button><textarea id="words" rows="3" placeholder="인식 결과"></textarea><button id="copy">텍스트 복사</button><small>녹음과 별도 기능. 로컬 한국어 모델이 확인되는 경우만 실행합니다.</small></details>
 <details><summary>기기 진단 · 퀵 버튼</summary><p>이 메뉴를 펼치고 물리 버튼을 눌러 보세요. 브라우저에 전달되는 키만 기록합니다.</p><pre id="caps"></pre><pre id="events"></pre><button id="reset">기록 지우기</button></details>
-<p>로컬 시험판 · 유료 API 없음 · 자동 전송 없음<br>앱 안에 저장한 녹음은 이 브라우저에 보관됩니다. 브라우저 데이터 삭제 시 사라질 수 있습니다.</p></main><script>
+<p>로컬 시험판 · 유료 API 없음 · 자동 전송 없음<br>앱 안에 저장한 녹음은 이 브라우저에 보관됩니다. 브라우저 데이터 삭제 시 사라질 수 있습니다.</p></div></main></div></div><p class="preview-note">휴대폰 원형 미리보기 · 화면 안쪽을 위로 밀어 녹음 결과와 설정을 확인하세요.</p><script>
 'use strict';
 const $=id=>document.getElementById(id), HOME='https://chatgpt.com/', KEY='watch-gpt-lab.rooms.v1';
 let currentBlob=null,wavURL='',storageBusy=true,wavBusy=false,recordRevision=0;
@@ -52,5 +83,5 @@ $('speechNote').textContent=localSR()?'로컬 API 감지. 한국어 모델 확�
 $('speechStart').onclick=async()=>{if(!localSR()||speaking||phase!=='idle')return;speaking=true;paint();try{let S=srClass(),a=await S.available({langs:['ko-KR'],processLocally:true});if(a!=='available')throw Error('한국어 로컬 모델: '+a);speech=new S();speech.processLocally=true;speech.lang='ko-KR';speech.continuous=true;speech.interimResults=false;speech.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)$('words').value+=e.results[i][0].transcript+' '};speech.onerror=e=>$('speechNote').textContent='인식 오류: '+e.error;speech.onend=()=>{speaking=false;speech=null;paint()};speech.start();$('speechNote').textContent='로컬 인식 시작'}catch(e){speaking=false;speech=null;paint();$('speechNote').textContent='실행 불가: '+e.message}};
 $('speechStop').onclick=()=>{try{speech?.stop()}catch(e){$('speechNote').textContent=e.message}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('words').value);$('speechNote').textContent='복사 완료 · 공식 채팅에 직접 붙여넣기'}catch(e){$('speechNote').textContent='복사 실패: '+e.message}};
-let selected=HOME;try{selected=localStorage.getItem(KEY+'.selected')||HOME}catch{}render(selected);paint();log('V0.2 준비');restoreRecording();
+let selected=HOME;try{selected=localStorage.getItem(KEY+'.selected')||HOME}catch{}render(selected);paint();log('V0.3 준비');restoreRecording();
 </script></body></html>
