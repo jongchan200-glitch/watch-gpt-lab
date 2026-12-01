@@ -1,0 +1,40 @@
+name: Build native watch connection test
+on:
+  push:
+    branches: [main]
+    paths: ['native/**', '.github/workflows/native-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build debug APK
+        working-directory: native
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Prepare APK
+        run: cp native/app/build/outputs/apk/debug/app-debug.apk watch-gpt-native-v0.1.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-gpt-native-v0.1
+          path: watch-gpt-native-v0.1.apk
+      - name: Publish test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view watch-native-v0.1 >/dev/null 2>&1; then
+            gh release upload watch-native-v0.1 watch-gpt-native-v0.1.apk --clobber
+          else
+            gh release create watch-native-v0.1 watch-gpt-native-v0.1.apk --target "$GITHUB_SHA" --title "Watch GPT native connection test v0.1" --notes "Experimental debug APK. Official WebView login and visible chat controls only. No API, token collection or authentication bypass. Phone and Wear OS compatibility unverified." --prerelease
+          fi
